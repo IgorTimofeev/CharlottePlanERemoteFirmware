@@ -32,7 +32,7 @@ namespace pizda {
 			config.sclk_io_num = config::SPI::SCK;
 			config.quadwp_io_num = -1;
 			config.quadhd_io_num = -1;
-			config.max_transfer_sz = 0xFFFF;
+			config.max_transfer_sz = YOBA_SYSTEM_SPI_MAX_TRANSACTION_SIZE;
 
 			ESP_ERROR_CHECK(spi_bus_initialize(config::SPI::hostDevice, &config, SPI_DMA_CH_AUTO));
 		}

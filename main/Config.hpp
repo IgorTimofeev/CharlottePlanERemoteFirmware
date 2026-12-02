@@ -16,7 +16,8 @@ namespace pizda {
 		public:
 			class SPI {
 				public:
-					constexpr static spi_host_device_t device = SPI2_HOST;
+					constexpr static spi_host_device_t hostDevice = SPI2_HOST;
+
 					constexpr static gpio_num_t MOSI = GPIO_NUM_23;
 					constexpr static gpio_num_t MISO = GPIO_NUM_19;
 					constexpr static gpio_num_t SCK = GPIO_NUM_18;
@@ -28,7 +29,7 @@ namespace pizda {
 					constexpr static gpio_num_t SCL = GPIO_NUM_22;
 			};
 
-			class screen {
+			class display {
 				public:
 					class touch {
 						public:
@@ -42,7 +43,9 @@ namespace pizda {
 					constexpr static gpio_num_t DC = GPIO_NUM_16;
 					constexpr static gpio_num_t RST = GPIO_NUM_NC;
 
-					// Seems like 60 MHz is absolute maximum for this display - even on short wires
+					constexpr static uint8_t SPIMode = 0;
+
+					// Seems like 60 MHz is absolute maximum for ILI9341 - even on short wires
 					// any freq > 64 MHz produces weird glitches
 					constexpr static uint32_t SPIFrequencyHz = 60'000'000;
 			};

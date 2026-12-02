@@ -34,7 +34,7 @@ namespace pizda {
 			config.quadhd_io_num = -1;
 			config.max_transfer_sz = 0xFFFF;
 
-			ESP_ERROR_CHECK(spi_bus_initialize(config::SPI::device, &config, SPI_DMA_CH_AUTO));
+			ESP_ERROR_CHECK(spi_bus_initialize(config::SPI::hostDevice, &config, SPI_DMA_CH_AUTO));
 		}
 
 		// GPIO
@@ -42,14 +42,14 @@ namespace pizda {
 			// In theory, slave selects already should be pulled up on start. But who knows what can happen
 			// during sequential SPI devices initialization... Let's set them to high manually just in case
 			gpio_config_t g = {};
-			g.pin_bit_mask = (1ULL << config::screen::SS) | (1ULL << config::XCVR::SS);
+			g.pin_bit_mask = (1ULL << config::display::SS) | (1ULL << config::XCVR::SS);
 			g.mode = GPIO_MODE_OUTPUT;
 			g.pull_up_en = GPIO_PULLUP_DISABLE;
 			g.pull_down_en = GPIO_PULLDOWN_DISABLE;
 			g.intr_type = GPIO_INTR_DISABLE;
 			gpio_config(&g);
 
-			gpio_set_level(config::screen::SS, true);
+			gpio_set_level(config::display::SS, true);
 			gpio_set_level(config::XCVR::SS, true);
 		}
 
@@ -63,13 +63,13 @@ namespace pizda {
 		_displayInterface.setup(
 			config::SPI::MOSI,
 			config::SPI::SCK,
-			config::screen::SS,
-			config::screen::DC,
-			config::screen::RST,
+			config::display::SS,
+			config::display::DC,
+			config::display::RST,
 			
-			SPI2_HOST,
-			0,
-			config::screen::SPIFrequencyHz
+			config::SPI::hostDevice,
+			config::display::SPIMode,
+			config::display::SPIFrequencyHz
 		);
 
 		_display.setup(
@@ -80,7 +80,10 @@ namespace pizda {
 			ColorModel::RGB565
 		);
 
-		_renderer.setup();
+		_renderer.setup(
+			false
+		);
+
 		_renderer.setTarget(&_display);
 
 		// Rendering splash screen
@@ -127,11 +130,11 @@ namespace pizda {
 		_touchPanel.setup(
 			config::I2C::SDA,
 			config::I2C::SCL,
-			config::screen::touch::RST,
-			config::screen::touch::INT,
+			config::display::touch::RST,
+			config::display::touch::INT,
 
 			FT6336UTouchPanel::defaultI2CAddress,
-			config::screen::touch::I2CFrequencyHz
+			config::display::touch::I2CFrequencyHz
 		);
 
 		_application.addHID(&_touchPanel);

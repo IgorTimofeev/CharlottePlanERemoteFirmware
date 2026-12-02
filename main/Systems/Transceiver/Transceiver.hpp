@@ -72,7 +72,7 @@ namespace pizda {
 					config::XCVR::DIO1,
 					config::XCVR::RST,
 
-					config::SPI::device,
+					config::SPI::hostDevice,
 					config::XCVR::SPIFrequencyHz,
 
 					config::XCVR::communicationSettings.frequencyHz,

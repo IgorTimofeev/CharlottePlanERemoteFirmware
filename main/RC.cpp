@@ -213,7 +213,7 @@ namespace pizda {
 			_tickDeltaTimeUs = esp_timer_get_time() - tickTimeUs;
 
 			// 60 FPS is hardly achievable on SPI screens, so let's treat it as an unattainable ideal
-			vTaskDelay(pdMS_TO_TICKS(1'000 / 60));
+			vTaskDelay(1);
 		}
 	}
 

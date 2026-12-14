@@ -61,6 +61,8 @@ namespace pizda {
 			void playFeedback();
 
 			uint32_t getTickDeltaTimeUs() const;
+			uint32_t getLayoutDeltaTimeUs() const;
+			uint32_t getRenderDeltaTimeUs() const;
 
 			constexpr adc_oneshot_unit_handle_t getAssignedADCOneshotUnit(const adc_unit_t ADCUnit) const {
 				switch (ADCUnit) {
@@ -119,6 +121,8 @@ namespace pizda {
 			const Route* _route = nullptr;
 
 			uint32_t _tickDeltaTimeUs = 0;
+			uint32_t _layoutDeltaTimeUs = 0;
+			uint32_t _renderDeltaTimeUs = 0;
 
 			// -------------------------------- Other shit --------------------------------
 

@@ -192,9 +192,11 @@ namespace pizda {
 		// This shit is blazingly 🔥 fast 🚀, so letting user enjoy logo for a few moments
 		vTaskDelay(pdMS_TO_TICKS(500));
 
-		int64_t tickTimeUs;
+		int64_t timeUs;
 
 		while (true) {
+			timeUs = esp_timer_get_time();
+
 			// Processing analog axes & battery in main task, because this is the only guaranteed way
 			// to get rid of electromagnetic interference from SPI/XCVR. Sounds ridiculous, but...)))
 			_axes.tick();
@@ -204,13 +206,17 @@ namespace pizda {
 			interpolateData();
 
 			// Processing events & rendering UI
-			tickTimeUs = esp_timer_get_time();
-
 			_application.tick();
-			_application.updateLayout();
-			_application.render();
 
-			_tickDeltaTimeUs = esp_timer_get_time() - tickTimeUs;
+			_tickDeltaTimeUs = esp_timer_get_time() - timeUs;
+
+			timeUs = esp_timer_get_time();
+			_application.updateLayout();
+			_layoutDeltaTimeUs = esp_timer_get_time() - timeUs;
+
+			timeUs = esp_timer_get_time();
+			_application.render();
+			_renderDeltaTimeUs = esp_timer_get_time() - timeUs;
 
 			// 60 FPS is hardly achievable on SPI screens, so let's treat it as an unattainable ideal
 			vTaskDelay(1);
@@ -427,6 +433,14 @@ namespace pizda {
 
 	uint32_t RC::getTickDeltaTimeUs() const {
 		return _tickDeltaTimeUs;
+	}
+
+	uint32_t RC::getLayoutDeltaTimeUs() const {
+		return _layoutDeltaTimeUs;
+	}
+
+	uint32_t RC::getRenderDeltaTimeUs() const {
+		return _renderDeltaTimeUs;
 	}
 
 	Settings& RC::getSettings() {

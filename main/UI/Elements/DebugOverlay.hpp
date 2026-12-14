@@ -19,6 +19,9 @@ namespace pizda {
 			int32_t _valueUpdateTimeUs = 0;
 
 			uint32_t _tickDeltaTimeUs = 0;
+			uint32_t _layoutDeltaTimeUs = 0;
+			uint32_t _renderDeltaTimeUs = 0;
+
 			uint32_t _CPUFreq = 0;
 			uint32_t _heapFree = 0;
 

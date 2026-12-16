@@ -7,16 +7,16 @@ idf_component_register(
         esp_driver_ledc
         nvs_flash
         esp_adc
-        YOBA
-        ESP-IDF-SX1262
-        ESP-IDF-NVSExtensions
-        ESP-IDF-BitStream
-        ESP-IDF-Units
-        ESP-IDF-EMAFilter
-        ESP-IDF-PIDController
-        ESP-IDF-CircularQueue
-        ESP-IDF-ADCVoltmeter
-        ESP-IDF-BuzzerAudio
+		YOBA
+		CPP-EMA-filter
+		CPP-units-of-measurement
+		CPP-bit-stream
+		CPP-PID-controller
+		CPP-circular-queue
+		ESP-IDF-SX1262
+		ESP-IDF-buzzer-audio
+		ESP-IDF-ADC-voltmeter
+		ESP-IDF-NVS-extensions
 )
 
 component_compile_options("-frtti")

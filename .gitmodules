@@ -1,30 +1,30 @@
 [submodule "components/ESP-IDF-SX1262"]
 	path = components/ESP-IDF-SX1262
 	url = https://github.com/IgorTimofeev/ESP-IDF-SX1262.git
-[submodule "components/ESP-IDF-Units"]
-	path = components/ESP-IDF-Units
-	url = https://github.com/IgorTimofeev/ESP-IDF-Units.git
-[submodule "components/ESP-IDF-BitStream"]
-	path = components/ESP-IDF-BitStream
-	url = https://github.com/IgorTimofeev/ESP-IDF-BitStream.git
-[submodule "components/ESP-IDF-PIDController"]
-	path = components/ESP-IDF-PIDController
-	url = https://github.com/IgorTimofeev/ESP-IDF-PIDController.git
-[submodule "components/ESP-IDF-BuzzerAudio"]
-	path = components/ESP-IDF-BuzzerAudio
-	url = https://github.com/IgorTimofeev/ESP-IDF-BuzzerAudio.git
-[submodule "components/ESP-IDF-CircularQueue"]
-	path = components/ESP-IDF-CircularQueue
-	url = https://github.com/IgorTimofeev/ESP-IDF-CircularQueue.git
-[submodule "components/ESP-IDF-ADCVoltmeter"]
-	path = components/ESP-IDF-ADCVoltmeter
-	url = https://github.com/IgorTimofeev/ESP-IDF-ADCVoltmeter.git
+[submodule "components/CPP-bit-stream"]
+	path = components/CPP-bit-stream
+	url = https://github.com/IgorTimofeev/CPP-bit-stream.git
+[submodule "components/CPP-PID-controller"]
+	path = components/CPP-PID-controller
+	url = https://github.com/IgorTimofeev/CPP-PID-controller.git
+[submodule "components/ESP-IDF-buzzer-audio"]
+	path = components/ESP-IDF-buzzer-audio
+	url = https://github.com/IgorTimofeev/ESP-IDF-buzzer-audio.git
+[submodule "components/CPP-circular-queue"]
+	path = components/CPP-circular-queue
+	url = https://github.com/IgorTimofeev/CPP-circular-queue.git
+[submodule "components/ESP-IDF-ADC-voltmeter"]
+	path = components/ESP-IDF-ADC-voltmeter
+	url = https://github.com/IgorTimofeev/ESP-IDF-ADC-voltmeter.git
 [submodule "components/YOBA"]
 	path = components/YOBA
 	url = https://github.com/IgorTimofeev/YOBA.git
-[submodule "components/ESP-IDF-NVSExtensions"]
-	path = components/ESP-IDF-NVSExtensions
-	url = https://github.com/IgorTimofeev/ESP-IDF-NVSExtensions.git
-[submodule "components/ESP-IDF-EMAFilter"]
-	path = components/ESP-IDF-EMAFilter
-	url = https://github.com/IgorTimofeev/ESP-IDF-EMAFilter.git
+[submodule "components/ESP-IDF-NVS-extensions"]
+	path = components/ESP-IDF-NVS-extensions
+	url = https://github.com/IgorTimofeev/ESP-IDF-NVS-extensions.git
+[submodule "components/CPP-EMA-filter"]
+	path = components/CPP-EMA-filter
+	url = https://github.com/IgorTimofeev/CPP-EMA-filter.git
+[submodule "components/CPP-units-of-measurement"]
+	path = components/CPP-units-of-measurement
+	url = https://github.com/IgorTimofeev/CPP-units-of-measurement.git

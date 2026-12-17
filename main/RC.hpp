@@ -90,9 +90,9 @@ namespace pizda {
 			
 			// Encoder
 			PushButtonEncoder _encoder {
-				config::encoder::a,
-				config::encoder::b,
-				config::encoder::sw
+				Config::encoder::a,
+				Config::encoder::b,
+				Config::encoder::sw
 			};
 
 			// Analog axes
@@ -104,8 +104,8 @@ namespace pizda {
 
 			// Audio
 			Buzzer _buzzer {
-				config::buzzer::pin,
-				config::buzzer::channel
+				Config::buzzer::pin,
+				Config::buzzer::channel
 			};
 
 			AudioPlayer _audioPlayer { &_buzzer };

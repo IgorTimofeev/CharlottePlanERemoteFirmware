@@ -67,23 +67,23 @@ namespace pizda {
 
 			virtual bool setup() {
 				const auto error = _SX.setup(
-					config::XCVR::SS,
-					config::XCVR::busy,
-					config::XCVR::DIO1,
-					config::XCVR::RST,
+					Config::XCVR::SS,
+					Config::XCVR::busy,
+					Config::XCVR::DIO1,
+					Config::XCVR::RST,
 
-					config::SPI::hostDevice,
-					config::XCVR::SPIFrequencyHz,
+					Config::SPI::hostDevice,
+					Config::XCVR::SPIFrequencyHz,
 
-					config::XCVR::communicationSettings.frequencyHz,
-					config::XCVR::communicationSettings.bandwidth,
-					config::XCVR::communicationSettings.spreadingFactor,
-					config::XCVR::communicationSettings.codingRate,
-					config::XCVR::communicationSettings.syncWord,
-					config::XCVR::communicationSettings.preambleLength,
+					Config::XCVR::communicationSettings.frequencyHz,
+					Config::XCVR::communicationSettings.bandwidth,
+					Config::XCVR::communicationSettings.spreadingFactor,
+					Config::XCVR::communicationSettings.codingRate,
+					Config::XCVR::communicationSettings.syncWord,
+					Config::XCVR::communicationSettings.preambleLength,
 
-					config::XCVR::communicationSettings.currentLimitMA,
-					config::XCVR::communicationSettings.powerDBm,
+					Config::XCVR::communicationSettings.currentLimitMA,
+					Config::XCVR::communicationSettings.powerDBm,
 					false
 				);
 
@@ -297,8 +297,8 @@ namespace pizda {
 		// ----------------------------- Communication settings -----------------------------
 
 		protected:
-			int32_t _receivingTimeOffsetUs = config::XCVR::communicationSettings.receivingTimeOffsetUs;
-			int32_t _transmittingTimeOffsetUs = config::XCVR::communicationSettings.transmittingTimeOffsetUs;
+			int32_t _receivingTimeOffsetUs = Config::XCVR::communicationSettings.receivingTimeOffsetUs;
+			int32_t _transmittingTimeOffsetUs = Config::XCVR::communicationSettings.transmittingTimeOffsetUs;
 
 			virtual void onCommunicationSettingsSyncCheckScheduled() = 0;
 			virtual void onCommunicationSettingsSyncCheckCompleted() = 0;
@@ -393,7 +393,7 @@ namespace pizda {
 					ESP_LOGI(_logTag, "communication settings change timed out with PPS = %d, falling back to default", getRXPacketRate());
 
 					// Falling back to default communication settings
-					setCommunicationSettings(config::XCVR::communicationSettings);
+					setCommunicationSettings(Config::XCVR::communicationSettings);
 				}
 
 				_communicationSettingsCheckTime = 0;

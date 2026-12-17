@@ -45,7 +45,7 @@ namespace pizda {
 			// Saving position
 			rc.getSettings().controls.cameraPitchDeg = rc.getSettings().controls.cameraPitchDeg - incrementY;
 			rc.getSettings().controls.cameraYawDeg = rc.getSettings().controls.cameraYawDeg + incrementX;
-			config::camera::clamp(rc.getSettings().controls.cameraPitchDeg, rc.getSettings().controls.cameraYawDeg);
+			Config::camera::clamp(rc.getSettings().controls.cameraPitchDeg, rc.getSettings().controls.cameraYawDeg);
 
 			rc.getSettings().controls.writeLater();
 

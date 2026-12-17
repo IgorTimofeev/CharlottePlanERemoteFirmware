@@ -27,16 +27,16 @@ namespace pizda {
 		// SPI
 		{
 			spi_bus_config_t config {};
-			config.mosi_io_num = config::SPI::MOSI;
-			config.miso_io_num = config::SPI::MISO;
-			config.sclk_io_num = config::SPI::SCK;
+			config.mosi_io_num = Config::SPI::MOSI;
+			config.miso_io_num = Config::SPI::MISO;
+			config.sclk_io_num = Config::SPI::SCK;
 			config.quadwp_io_num = -1;
 			config.quadhd_io_num = -1;
 
 			// Common transfer size for display & XCVR
 			config.max_transfer_sz = 240 * 320 * 2;
 
-			ESP_ERROR_CHECK(spi_bus_initialize(config::SPI::hostDevice, &config, SPI_DMA_CH_AUTO));
+			ESP_ERROR_CHECK(spi_bus_initialize(Config::SPI::hostDevice, &config, SPI_DMA_CH_AUTO));
 		}
 
 		// GPIO
@@ -44,15 +44,15 @@ namespace pizda {
 			// In theory, slave selects already should be pulled up on start. But who knows what can happen
 			// during sequential SPI devices initialization... Let's set them to high manually just in case
 			gpio_config_t g = {};
-			g.pin_bit_mask = (1ULL << config::display::SS) | (1ULL << config::XCVR::SS);
+			g.pin_bit_mask = (1ULL << Config::display::SS) | (1ULL << Config::XCVR::SS);
 			g.mode = GPIO_MODE_OUTPUT;
 			g.pull_up_en = GPIO_PULLUP_DISABLE;
 			g.pull_down_en = GPIO_PULLDOWN_DISABLE;
 			g.intr_type = GPIO_INTR_DISABLE;
 			gpio_config(&g);
 
-			gpio_set_level(config::display::SS, true);
-			gpio_set_level(config::XCVR::SS, true);
+			gpio_set_level(Config::display::SS, true);
+			gpio_set_level(Config::XCVR::SS, true);
 		}
 
 		// After applying power or a hard reset, the LCD panel will be turned off, its internal pixel
@@ -63,15 +63,15 @@ namespace pizda {
 		//
 		// So...
 		_displayInterface.setup(
-			config::SPI::MOSI,
-			config::SPI::SCK,
-			config::display::SS,
-			config::display::DC,
-			config::display::RST,
+			Config::SPI::MOSI,
+			Config::SPI::SCK,
+			Config::display::SS,
+			Config::display::DC,
+			Config::display::RST,
 			
-			config::SPI::hostDevice,
-			config::display::SPIMode,
-			config::display::SPIFrequencyHz
+			Config::SPI::hostDevice,
+			Config::display::SPIMode,
+			Config::display::SPIFrequencyHz
 		);
 
 		_display.setup(
@@ -130,13 +130,13 @@ namespace pizda {
 
 		// Touch panel
 		_touchPanel.setup(
-			config::I2C::SDA,
-			config::I2C::SCL,
-			config::display::touch::RST,
-			config::display::touch::INT,
+			Config::I2C::SDA,
+			Config::I2C::SCL,
+			Config::touchPanel::RST,
+			Config::touchPanel::INT,
 
 			FT6336UTouchPanel::defaultI2CAddress,
-			config::display::touch::I2CFrequencyHz
+			Config::touchPanel::I2CFrequencyHz
 		);
 
 		_application.addHID(&_touchPanel);
@@ -153,21 +153,21 @@ namespace pizda {
 		{
 			adc_unit_t ADCUnit;
 			adc_channel_t ADCChannel;
-			ESP_ERROR_CHECK(adc_continuous_io_to_channel(config::battery::remote::pin, &ADCUnit, &ADCChannel));
+			ESP_ERROR_CHECK(adc_continuous_io_to_channel(Config::battery::remote::pin, &ADCUnit, &ADCChannel));
 
 			_batteryVoltmeter.setup(
 				ADCUnit,
 				getAssignedADCOneshotUnit(ADCUnit),
 				ADCChannel,
 
-				config::battery::remote::dividerResistanceR1,
-				config::battery::remote::dividerResistanceR2
+				Config::battery::remote::dividerResistanceR1,
+				Config::battery::remote::dividerResistanceR2
 			);
 
 			_battery.setup(
 				&_batteryVoltmeter,
-				config::battery::remote::voltageMin,
-				config::battery::remote::voltageMax,
+				Config::battery::remote::voltageMin,
+				Config::battery::remote::voltageMax,
 				8
 			);
 		}
@@ -205,20 +205,20 @@ namespace pizda {
 			// Interpolating various data - mostly received from aircraft
 			interpolateData();
 
-			// Processing events & rendering UI
+			// Processing events
 			_application.tick();
-
 			_tickDeltaTimeUs = esp_timer_get_time() - timeUs;
 
+			// Updating UI layout
 			timeUs = esp_timer_get_time();
 			_application.updateLayout();
 			_layoutDeltaTimeUs = esp_timer_get_time() - timeUs;
 
+			// Rendering
 			timeUs = esp_timer_get_time();
 			_application.render();
 			_renderDeltaTimeUs = esp_timer_get_time() - timeUs;
 
-			// 60 FPS is hardly achievable on SPI screens, so let's treat it as an unattainable ideal
 			vTaskDelay(1);
 		}
 	}

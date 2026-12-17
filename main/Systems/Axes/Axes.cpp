@@ -12,32 +12,32 @@ namespace pizda {
 		auto& rc = RC::getInstance();
 		
 		_leverLeft.setup(
-			config::axes::leverLeft::pin,
-			config::axes::leverLeft::invertInput,
+			Config::axes::leverLeft::pin,
+			Config::axes::leverLeft::invertInput,
 			&rc.getSettings().axes.leverLeft
 		);
 
 		_leverRight.setup(
-			config::axes::leverRight::pin,
-			config::axes::leverRight::invertInput,
+			Config::axes::leverRight::pin,
+			Config::axes::leverRight::invertInput,
 			&rc.getSettings().axes.leverRight
 		);
 
 		_joystickHorizontal.setup(
-			config::axes::joystickHorizontal::pin,
-			config::axes::joystickHorizontal::invertInput,
+			Config::axes::joystickHorizontal::pin,
+			Config::axes::joystickHorizontal::invertInput,
 			&rc.getSettings().axes.joystickHorizontal
 		);
 
 		_joystickVertical.setup(
-			config::axes::joystickVertical::pin,
-			config::axes::joystickVertical::invertInput,
+			Config::axes::joystickVertical::pin,
+			Config::axes::joystickVertical::invertInput,
 			&rc.getSettings().axes.joystickVertical
 		);
 
 		_ring.setup(
-			config::axes::ring::pin,
-			config::axes::ring::invertInput,
+			Config::axes::ring::pin,
+			Config::axes::ring::invertInput,
 			&rc.getSettings().axes.ring
 		);
 	}
@@ -68,7 +68,7 @@ namespace pizda {
 		if (time < _tickTime)
 			return;
 
-		_tickTime = time + 1'000'000 / config::axes::tickRateHz;
+		_tickTime = time + 1'000'000 / Config::axes::tickRateHz;
 
 		_leverLeft.tick();
 		_leverRight.tick();

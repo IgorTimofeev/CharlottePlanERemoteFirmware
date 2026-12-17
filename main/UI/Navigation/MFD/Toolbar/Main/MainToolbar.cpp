@@ -66,12 +66,12 @@ namespace pizda {
 		_batteryIndicatorAC.setCharge(
 			rc.getTransceiver().isConnected()
 			? static_cast<uint16_t>(
-				rc.getAircraftData().raw.batteryVoltageMV < config::battery::aircraft::voltageMin
+				rc.getAircraftData().raw.batteryVoltageMV < Config::battery::aircraft::voltageMin
 				? 0
 				: (
-					(rc.getAircraftData().raw.batteryVoltageMV - config::battery::aircraft::voltageMin)
+					(rc.getAircraftData().raw.batteryVoltageMV - Config::battery::aircraft::voltageMin)
 					* 0xFFFF
-					/ (config::battery::aircraft::voltageMax - config::battery::aircraft::voltageMin)
+					/ (Config::battery::aircraft::voltageMax - Config::battery::aircraft::voltageMin)
 				)
 			)
 			: 0

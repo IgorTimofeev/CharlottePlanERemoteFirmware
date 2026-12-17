@@ -124,7 +124,7 @@ namespace pizda {
 		}
 
 		// Setting normal RX/TX frequency
-		error = _SX.setRFFrequency(config::XCVR::communicationSettings.frequencyHz);
+		error = _SX.setRFFrequency(Config::XCVR::communicationSettings.frequencyHz);
 
 		if (error != SX1262Error::none) {
 			logSXError("stopSpectrumScanning() error", error);

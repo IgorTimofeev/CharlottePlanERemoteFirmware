@@ -12,7 +12,7 @@
 #include "Types/Generic.hpp"
 
 namespace pizda {
-	class config {
+	class Config {
 		public:
 			class SPI {
 				public:
@@ -29,24 +29,24 @@ namespace pizda {
 					constexpr static gpio_num_t SCL = GPIO_NUM_22;
 			};
 
+			class touchPanel {
+				public:
+					constexpr static gpio_num_t RST = GPIO_NUM_NC;
+					constexpr static gpio_num_t INT = GPIO_NUM_5;
+
+					constexpr static uint32_t I2CFrequencyHz = 400'000;
+			};
+
 			class display {
 				public:
-					class touch {
-						public:
-							constexpr static gpio_num_t RST = GPIO_NUM_NC;
-							constexpr static gpio_num_t INT = GPIO_NUM_5;
-
-							constexpr static uint32_t I2CFrequencyHz = 400'000;
-					};
-
 					constexpr static gpio_num_t SS = GPIO_NUM_17;
 					constexpr static gpio_num_t DC = GPIO_NUM_16;
 					constexpr static gpio_num_t RST = GPIO_NUM_NC;
 
 					constexpr static uint8_t SPIMode = 0;
 
-					// Seems like 60 MHz is absolute maximum for ILI9341 - even on short wires
-					// any freq > 64 MHz produces weird glitches
+					// Seems like 62.5 MHz is absolute maximum for ILI9341 - even on short wires
+					// any freq above produces weird glitches
 					constexpr static uint32_t SPIFrequencyHz = 60'000'000;
 			};
 	
